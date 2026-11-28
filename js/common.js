@@ -224,5 +224,16 @@ document.addEventListener('DOMContentLoaded', function() {
     const prefix = isSubfolder ? '../' : '';
     footerP.innerHTML += ` | <a href="${prefix}about.html" style="color: inherit; text-decoration: underline;">Про проєкт</a> | <a href="${prefix}privacy.html" style="color: inherit; text-decoration: underline;">Політика конфіденційності</a>`;
   }
+  // Підключення Google AdSense
+(function() {
+  if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
+    var adsScript = document.createElement('script');
+    adsScript.async = true;
+    adsScript.src = 'https://googlesyndication.com';
+    adsScript.crossOrigin = 'anonymous';
+    document.head.appendChild(adsScript);
+  }
+})();
+
 });
 
