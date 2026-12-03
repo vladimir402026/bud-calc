@@ -521,5 +521,28 @@ body {
         padding: 8px 0 !important;
     }
 }
+    /* === БЛОКИ РЕКЛАМИ ADSENSE === */
+.ad-container {
+    margin: 24px auto;
+    padding: 8px 0;
+    text-align: center;
+    min-height: 100px;
+    overflow: hidden;
+    clear: both;
+}
+.ad-label {
+    display: block;
+    font-size: 0.72rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+}
+@media print {
+    .ad-container {
+        display: none !important;
+    }
+}
+
 
 
