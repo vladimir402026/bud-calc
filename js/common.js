@@ -1,17 +1,29 @@
 (function() {
   let path = window.location.pathname;
 
+  // 0. Відрізаємо префікс репозиторію /bud-calc, якщо сторінку відкрили через github.io
+  if (path.startsWith('/bud-calc/')) {
+    path = path.replace('/bud-calc', '');
+  } else if (path === '/bud-calc') {
+    path = '/';
+  }
+
   // 1. Головна сторінка: /index.html -> /
   if (path === '/index.html') {
     path = '/';
   } 
-  // 2. Внутрішні сторінки: якщо у вашому sitemap.xml посилання ВКАЗАНІ з .html,
-  // додаємо .html тим URL, які відкрили без розширення:
+  // 2. Внутрішні сторінки: додаємо .html тим URL, які відкрили без розширення
   else if (!path.endsWith('/') && !path.endsWith('.html')) {
     path += '.html';
   }
 
   const canonicalUrl = 'https://bud-calc.com.ua' + path;
+
+  // Автоматичний редірект з технічного субдомену github.io на основний домен
+  if (window.location.hostname === 'vladimir402026.github.io') {
+    window.location.replace(canonicalUrl + window.location.search);
+    return;
+  }
 
   let link = document.querySelector('link[rel="canonical"]');
   if (!link) {
@@ -21,6 +33,7 @@
   }
   link.setAttribute('href', canonicalUrl);
 })();
+
 
 document.addEventListener('DOMContentLoaded', () => {
     const formBox = document.querySelector('.calc-form-box');
@@ -165,7 +178,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // SEO-мікророзмітка Schema.org
     const title = document.querySelector('h1')?.textContent.trim();
     const desc = document.querySelector('meta[name="description"]')?.getAttribute('content') || title;
-    const url = window.location.origin + window.location.pathname;
+        const url = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || ('https://bud-calc.com.ua' + window.location.pathname);
+
     if (title) {
         const schemas = [{
             "@context": "https://schema.org",
