@@ -199,7 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => (btn.textContent = orig), 2000);
         });
 
-        let anchorEl = btn;
+               let anchorEl = btn;
         if (!document.getElementById('printBtn')) {
             const pdf = document.createElement('button');
             pdf.id = 'printBtn';
@@ -213,32 +213,43 @@ document.addEventListener('DOMContentLoaded', () => {
             anchorEl = pdf;
         }
 
-        // 4. Кнопки «Telegram» та «Viber» одразу під кнопкою PDF
         if (!document.getElementById('shareMessengersBox')) {
             const shareBox = document.createElement('div');
             shareBox.id = 'shareMessengersBox';
-            shareBox.className = 'share-messengers';
             shareBox.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;width:100%;';
 
-            const baseBtnStyle = 'display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:46px;border:none;border-radius:8px;padding:12px 14px;font-family:inherit;font-size:0.95rem;font-weight:600;cursor:pointer;color:#fff;';
+            const s = 'display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:46px;border:none;border-radius:8px;padding:12px;font-family:inherit;font-size:0.95rem;font-weight:600;cursor:pointer;color:#fff;';
 
             const tgBtn = document.createElement('button');
             tgBtn.type = 'button';
-            tgBtn.className = 'share-btn share-tg';
-            tgBtn.style.cssText = baseBtnStyle + 'background:#24A1DE;';
+            tgBtn.style.cssText = s + 'background:#24A1DE;';
             tgBtn.textContent = '✈️ Telegram';
 
             const vbBtn = document.createElement('button');
             vbBtn.type = 'button';
-            vbBtn.className = 'share-btn share-vb';
-            vbBtn.style.cssText = baseBtnStyle + 'background:#7360F2;';
+            vbBtn.style.cssText = s + 'background:#7360F2;';
             vbBtn.textContent = '💬 Viber';
 
             shareBox.append(tgBtn, vbBtn);
             anchorEl.after(shareBox);
 
             tgBtn.addEventListener('click', () => {
-                const shareUrl = getShareUrl();
+                const u = getShareUrl();
+                const t = buildEstimateText().replace(`\n🔗 Відкрити розрахунок: ${u}`, '');
+                window.open('https://t.me' + '/share/url?url=' + encodeURIComponent(u) + '&text=' + encodeURIComponent(t), '_blank', 'noopener,noreferrer');
+            });
+
+            vbBtn.addEventListener('click', () => {
+                window.location.href = 'viber://forward?text=' + encodeURIComponent(buildEstimateText());
+            });
+        }
+    }
+
+    run();
+    formBox.querySelectorAll('input, select').forEach(el => {
+        el.addEventListener('input', run);
+        el.addEventListener('change', run);
+    });
 
     // SEO-мікророзмітка Schema.org
     const title = document.querySelector('h1')?.textContent.trim();
