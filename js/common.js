@@ -126,6 +126,63 @@ document.addEventListener('DOMContentLoaded', () => {
         costInput.addEventListener('input', updateCost);
     }
 
+       // 1. Відновлення значень форми з посилання (якщо відкрито через Telegram / Viber)
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('share')) {
+        formBox.querySelectorAll('input[id], select[id]').forEach(el => {
+            if (el.type === 'hidden' || el.type === 'button' || el.type === 'submit') return;
+            if (urlParams.has(el.id)) {
+                if (el.type === 'checkbox') {
+                    el.checked = urlParams.get(el.id) === '1';
+                } else {
+                    el.value = urlParams.get(el.id);
+                }
+            }
+        });
+        if (costInput && urlParams.has('unitPriceInput')) {
+            costInput.value = urlParams.get('unitPriceInput');
+        }
+    }
+
+    // 2. Генерація посилання з усіма поточними параметрами розрахунку
+    function getShareUrl() {
+        const shareUrl = new URL(window.location.origin + window.location.pathname);
+        shareUrl.searchParams.set('share', '1');
+        formBox.querySelectorAll('input[id], select[id]').forEach(el => {
+            if (el.type === 'hidden' || el.type === 'button' || el.type === 'submit' || !el.id) return;
+            if (el.type === 'checkbox') {
+                shareUrl.searchParams.set(el.id, el.checked ? '1' : '0');
+            } else if (el.value !== '') {
+                shareUrl.searchParams.set(el.id, el.value);
+            }
+        });
+        if (costInput && costInput.value !== '') {
+            shareUrl.searchParams.set('unitPriceInput', costInput.value);
+        }
+        return shareUrl.toString();
+    }
+
+    // 3. Єдина функція збору тексту кошторису (для копіювання, Telegram і Viber)
+    function buildEstimateText() {
+        const titleEl = document.querySelector('h1');
+        const title = titleEl ? titleEl.textContent.trim() : 'Розрахунок';
+        let text = `📐 ${title} (БудКальк):\n\n`;
+
+        const main = resultBox.querySelector('.result-main-card');
+        if (main) text += `★ ${main.innerText.replace(/\n+/g, ' ')}\n`;
+
+        resultBox.querySelectorAll('.result-list li').forEach(li => {
+            text += `• ${li.innerText.replace(/\n+/g, ' ')}\n`;
+        });
+
+        if (costInput && parseFloat(costInput.value) > 0 && costTotalEl) {
+            text += `\n💰 Орієнтовна вартість: ${costTotalEl.textContent} (по ${costInput.value} грн)\n`;
+        }
+
+        text += `\n🔗 Відкрити розрахунок: ${getShareUrl()}`;
+        return text;
+    }
+
     const oldBtn = document.getElementById('copyBtn') || resultBox.querySelector('.btn-copy');
     if (oldBtn) {
         const btn = oldBtn.cloneNode(true);
@@ -133,29 +190,13 @@ document.addEventListener('DOMContentLoaded', () => {
         oldBtn.replaceWith(btn);
 
         btn.addEventListener('click', () => {
-            const titleEl = document.querySelector('h1');
-            const title = titleEl ? titleEl.textContent.trim() : 'Розрахунок';
-            let text = `📐 ${title} (БудКальк):\n\n`;
-
-            const main = resultBox.querySelector('.result-main-card');
-            if (main) text += `★ ${main.innerText.replace(/\n+/g, ' ')}\n`;
-
-            resultBox.querySelectorAll('.result-list li').forEach(li => {
-                text += `• ${li.innerText.replace(/\n+/g, ' ')}\n`;
-            });
-
-            if (costInput && parseFloat(costInput.value) > 0 && costTotalEl) {
-                text += `\n💰 Орієнтовна вартість: ${costTotalEl.textContent} (по ${costInput.value} грн)\n`;
-            }
-
-            text += `\n🔗 ${window.location.href}`;
-
-            navigator.clipboard.writeText(text);
+            navigator.clipboard.writeText(buildEstimateText());
             const orig = btn.textContent;
             btn.textContent = '✅ Скопійовано!';
             setTimeout(() => (btn.textContent = orig), 2000);
         });
 
+        let anchorEl = btn;
         if (!document.getElementById('printBtn')) {
             const pdf = document.createElement('button');
             pdf.id = 'printBtn';
@@ -166,6 +207,31 @@ document.addEventListener('DOMContentLoaded', () => {
             pdf.textContent = '🖨️ Зберегти в PDF / Друк';
             pdf.onclick = () => window.print();
             btn.after(pdf);
+            anchorEl = pdf;
+        }
+
+        // 4. Кнопки «Telegram» та «Viber» одразу під кнопкою PDF
+        if (!document.getElementById('shareMessengersBox')) {
+            const shareBox = document.createElement('div');
+            shareBox.id = 'shareMessengersBox';
+            shareBox.className = 'share-messengers';
+            shareBox.innerHTML = `
+                <button type="button" class="share-btn share-tg">✈️ Надіслати в Telegram</button>
+                <button type="button" class="share-btn share-vb">💬 Надіслати у Viber</button>
+            `;
+            anchorEl.after(shareBox);
+
+            shareBox.querySelector('.share-tg').addEventListener('click', () => {
+                const shareUrl = getShareUrl();
+                const textWithoutUrl = buildEstimateText().replace(`\n🔗 Відкрити розрахунок: ${shareUrl}`, '');
+                const tgUrl = `https://t.me{encodeURIComponent(shareUrl)}&text=${encodeURIComponent(textWithoutUrl)}`;
+                window.open(tgUrl, '_blank', 'noopener');
+            });
+
+            shareBox.querySelector('.share-vb').addEventListener('click', () => {
+                const vbUrl = `viber://forward?text=${encodeURIComponent(buildEstimateText())}`;
+                window.location.href = vbUrl;
+            });
         }
     }
 
