@@ -72,8 +72,11 @@ document.addEventListener('DOMContentLoaded', () => {
     let costTotalEl = null;
     let costUnitLabel = null;
 
+    // Не дублюємо блок вартості, якщо в самій формі вже є розрахунок ціни в грн
+    const hasFormPrice = formBox.textContent.includes('Ціна за') || resultBox.textContent.includes('грн');
+
     const initialMain = getMainQuantity();
-    if (initialMain.qty > 0 && initialMain.unit !== '') {
+    if (!hasFormPrice && initialMain.qty > 0 && initialMain.unit !== '') {
         const costBox = document.createElement('div');
         costBox.id = 'costEstimatorBox';
         costBox.style.cssText = 'margin: 16px 0; padding: 14px; background: #fff; border: 1px solid #fed7aa; border-radius: 8px;';
@@ -126,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
         costInput.addEventListener('input', updateCost);
     }
 
-       // 1. Відновлення значень форми з посилання (якщо відкрито через Telegram / Viber)
+    // 1. Відновлення значень форми з посилання (якщо відкрито через Telegram / Viber)
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.has('share')) {
         formBox.querySelectorAll('input[id], select[id]').forEach(el => {
@@ -210,7 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
             anchorEl = pdf;
         }
 
-              // 4. Кнопки «Telegram» та «Viber» одразу під кнопкою PDF
+        // 4. Кнопки «Telegram» та «Viber» одразу під кнопкою PDF
         if (!document.getElementById('shareMessengersBox')) {
             const shareBox = document.createElement('div');
             shareBox.id = 'shareMessengersBox';
@@ -236,15 +239,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             tgBtn.addEventListener('click', () => {
                 const shareUrl = getShareUrl();
-                const textWithoutUrl = buildEstimateText().replace(`\n🔗 Відкрити розрахунок: ${shareUrl}`, '');
-                const tgBase = 'https://t.me' + '/share/url?url=';
-                window.open(tgBase + encodeURIComponent(shareUrl) + '&text=' + encodeURIComponent(textWithoutUrl), '_blank', 'noopener,noreferrer');
-            });
-
-            vbBtn.addEventListener('click', () => {
-                window.location.href = 'viber://forward?text=' + encodeURIComponent(buildEstimateText());
-            });
-        }
 
     // SEO-мікророзмітка Schema.org
     const title = document.querySelector('h1')?.textContent.trim();
