@@ -40,22 +40,28 @@
 
         <div class="calc-wrapper">
             <div class="calc-form-box">
-                <div class="form-section-title">1. Матеріал та товщина утеплення</div>
+                              <div class="form-section-title">1. Матеріал та товщина утеплення</div>
                 <div class="form-grid">
                     <div class="form-group">
-                       <!-- 1. У блоці вибору типу утеплювача додайте 4-й пункт: -->
-<select id="insulationType" onchange="updateFacadeDefaults()">
-    <option value="eps" selected>Пінопласт фасадний ПСБ-С-25 (1000×500 мм)</option>
-    <option value="wool">Мінеральна вата фасадна (1000×600 мм)</option>
-    <option value="xps">Екструдований пінополістирол ЕППС (1200×600 мм)</option>
-    <option value="thermopanel">Фасадні термопанелі клінкерні/поліфасад (1000×500 мм)</option>
-</select>
+                        <label for="insulationType">Тип утеплювача</label>
+                        <select id="insulationType" onchange="updateFacadeDefaults()">
+                            <option value="eps" selected>Пінопласт ПСБ-С-25 (1000×500 мм)</option>
+                            <option value="wool">Мінеральна вата (1000×600 мм)</option>
+                            <option value="xps">Пінополістирол ЕППС (1200×600 мм)</option>
+                            <option value="thermopanel">Термопанелі фасадні (1000×500 мм)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="thicknessMm">Товщина утеплювача (мм)</label>
+                        <select id="thicknessMm" onchange="calculateFacade()">
+                            <option value="50">50 мм (5 см)</option>
+                            <option value="100" selected>100 мм (10 см — стандарт)</option>
+                            <option value="120">120 мм (12 см)</option>
+                            <option value="150">150 мм (15 см — енергоефективний)</option>
+                        </select>
+                    </div>
+                </div>
 
-<!-- 2. У блоці ціни додайте id="priceLabel" до тегу <label>: -->
-<div class="form-group">
-    <label for="insulationPrice" id="priceLabel">Ціна утеплювача за 1 м³ (грн)</label>
-    <input type="number" id="insulationPrice" value="1850" step="50" min="0" max="50000" oninput="calculateFacade()">
-</div>
 
 
                 <div class="form-section-title">2. Розміри фасаду будинку</div>
