@@ -433,24 +433,123 @@ body {
     margin-bottom: 8px;
 }
 
+/* =========================================
+   КОМПАКТНА АДАПТАЦІЯ КАЛЬКУЛЯТОРІВ ПІД СМАРТФОН
+   ========================================= */
 @media (max-width: 860px) {
     .calc-wrapper {
         grid-template-columns: 1fr;
+        gap: 16px;
+        margin-bottom: 30px;
     }
     .calc-result-box {
         position: static;
     }
 }
 
-@media (max-width: 500px) {
+@media (max-width: 600px) {
+    .container {
+        padding: 0 12px;
+    }
+    .header-container {
+        height: 54px;
+    }
+    .logo {
+        font-size: 1.25rem;
+    }
+    .breadcrumbs {
+        padding: 10px 0 4px 0;
+        font-size: 0.8rem;
+    }
+    .page-header {
+        margin-bottom: 14px;
+    }
+    .page-header h1 {
+        font-size: 1.35rem;
+        line-height: 1.25;
+        margin-bottom: 4px;
+    }
+    .page-header p {
+        font-size: 0.88rem;
+        line-height: 1.4;
+    }
+
+    /* Компактна картка форми */
+    .calc-form-box, .calc-result-box {
+        padding: 14px;
+        border-radius: 10px;
+    }
+    .form-section-title {
+        font-size: 0.95rem;
+        margin: 12px 0 8px 0;
+        padding-bottom: 4px;
+    }
+    /* Залишаємо 2 колонки навіть на смартфоні, щоб економити висоту екрана */
     .form-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+    .form-group {
+        margin-bottom: 10px;
+    }
+    .form-group label {
+        font-size: 0.8rem;
+        margin-bottom: 4px;
+        line-height: 1.25;
+    }
+    .form-group input, .form-group select {
+        padding: 8px 10px;
+        font-size: 0.95rem;
+        border-radius: 6px;
+        min-width: 0; /* захист від розтягування сітки на вузьких екранах */
+    }
+    .btn-calc {
+        padding: 12px;
+        font-size: 1rem;
+        margin-top: 6px;
+    }
+
+    /* Компактний блок результату */
+    .result-header {
+        font-size: 1.05rem;
+        margin-bottom: 10px;
+    }
+    .result-main-card {
+        padding: 12px 14px;
+        margin-bottom: 12px;
+        border-radius: 8px;
+    }
+    .result-main-card span {
+        font-size: 0.85rem;
+    }
+    .result-main-card strong {
+        font-size: 1.85rem;
+        margin: 2px 0;
+    }
+    .result-list {
+        margin-bottom: 12px;
+    }
+    .result-list li {
+        padding: 6px 0;
+        font-size: 0.88rem;
+    }
+    .btn-copy {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+    .seo-article {
+        padding: 18px 14px;
+        margin-bottom: 30px;
+    }
+    .seo-article h2 {
+        font-size: 1.2rem;
     }
 }
+
 /* Компактна перелінковка під кнопкою результату */
 .result-next-steps {
-    margin-top: 20px;
-    padding-top: 16px;
+    margin-top: 16px;
+    padding-top: 12px;
     border-top: 1px solid var(--border);
 }
 
@@ -458,7 +557,7 @@ body {
     font-size: 0.85rem;
     font-weight: 700;
     color: var(--text-main);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     text-transform: uppercase;
     letter-spacing: 0.03em;
 }
@@ -494,8 +593,53 @@ body {
     font-weight: 700;
 }
 
+/* === БЛОКИ РЕКЛАМИ ADSENSE === */
+.ad-container {
+    margin: 20px auto;
+    padding: 8px 0;
+    text-align: center;
+    min-height: 100px;
+    overflow: hidden;
+    clear: both;
+}
+
+.ad-label {
+    display: block;
+    font-size: 0.72rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+}
+
+/* === КНОПКИ ПОШИРЕННЯ В TELEGRAM / VIBER === */
+.share-messengers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.share-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #fff;
+    text-align: center;
+    transition: opacity 0.2s, transform 0.1s;
+}
+
+.share-btn:hover { opacity: 0.92; }
+.share-btn:active { transform: scale(0.98); }
+.share-tg { background-color: #24A1DE; }
+.share-vb { background-color: #7360F2; }
+
+/* === СТИЛІ ДЛЯ ДРУКУ ТА ЗБЕРЕЖЕННЯ В PDF === */
 @media print {
-    .nav, .breadcrumbs, .calc-form-box, .btn-calc, .btn-copy, .result-next-steps, .seo-article, .footer {
+    .nav, .breadcrumbs, .calc-form-box, .btn-calc, .btn-copy, .result-next-steps, .seo-article, .footer, .ad-container, .share-messengers {
         display: none !important;
     }
     body, .container {
@@ -512,7 +656,6 @@ body {
         border: 1px solid #cbd5e1 !important;
         width: 100% !important;
     }
-    @media print {
     #costEstimatorBox input {
         display: none !important;
     }
@@ -521,55 +664,4 @@ body {
         padding: 8px 0 !important;
     }
 }
-    /* === БЛОКИ РЕКЛАМИ ADSENSE === */
-.ad-container {
-    margin: 24px auto;
-    padding: 8px 0;
-    text-align: center;
-    min-height: 100px;
-    overflow: hidden;
-    clear: both;
-}
-.ad-label {
-    display: block;
-    font-size: 0.72rem;
-    color: #94a3b8;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 4px;
-}
-@media print {
-    .ad-container {
-        display: none !important;
-    }
-}
-    /* === КНОПКИ ПОШИРЕННЯ В TELEGRAM / VIBER === */
-.share-messengers {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 8px;
-}
-.share-btn {
-    border: none;
-    border-radius: 8px;
-    padding: 10px 12px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    color: #fff;
-    text-align: center;
-    transition: opacity 0.2s, transform 0.1s;
-}
-.share-btn:hover { opacity: 0.92; }
-.share-btn:active { transform: scale(0.98); }
-.share-tg { background-color: #24A1DE; }
-.share-vb { background-color: #7360F2; }
-
-@media print {
-    .share-messengers { display: none !important; }
-}
-
-
-
 
