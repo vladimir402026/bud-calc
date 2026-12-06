@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Калькулятор керамічної плитки та керамограніту онлайн | БудКальк</title>
-    <meta name="description" content="Онлайн-калькулятор плитки для підлоги та стін: точний розрахунок кількості штук, упаковок і м² з урахуванням швів та підрізки.">
+    <title>Калькулятор керамічної плитки та керамограніту: розміри і розрахунок на м² | БудКальк</title>
+    <meta name="description" content="Онлайн-калькулятор керамічної плитки для підлоги та стін: точний розрахунок штук, упаковок і м² з урахуванням швів + таблиця стандартних розмірів плитки.">
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -32,8 +32,8 @@
         </div>
 
         <div class="page-header">
-            <h1>Калькулятор керамічної плитки</h1>
-            <p>Розрахуйте кількість плиток та упаковок для підлоги або стін із запасом на підрізування.</p>
+            <h1>Калькулятор керамічної плитки та таблиця розмірів</h1>
+            <p>Розрахуйте точну кількість плиток, квадратних метрів та упаковок для підлоги або стін із запасом на підрізування.</p>
         </div>
 
         <div class="calc-wrapper">
@@ -54,13 +54,15 @@
 
                 <div class="form-section-title">2. Розміри плитки та шва</div>
                 <div class="form-group">
-                    <label for="tilePreset">Популярні формати плитки</label>
+                    <label for="tilePreset">Популярні розміри керамічної плитки</label>
                     <select id="tilePreset" onchange="applyTilePreset()">
                         <option value="600x600">600 × 600 мм (керамограніт)</option>
-                        <option value="300x600">300 × 600 мм (настінна/підлогова)</option>
+                        <option value="300x600">300 × 600 мм (настінна / підлогова)</option>
+                        <option value="250x400">250 × 400 мм (настінна для ванної)</option>
                         <option value="1200x600">1200 × 600 мм (великоформатна)</option>
                         <option value="1200x200">1200 × 200 мм (під дерево)</option>
-                        <option value="300x300">300 × 300 мм (стандарт)</option>
+                        <option value="300x300">300 × 300 мм (класична підлогова)</option>
+                        <option value="100x200">100 × 200 мм («кабанчик» на фартух)</option>
                         <option value="custom">Свій розмір</option>
                     </select>
                 </div>
@@ -106,7 +108,7 @@
                 <div class="result-main-card">
                     <span>Необхідно придбати</span>
                     <strong id="resTiles">23 шт.</strong>
-                    <span id="resBoxesNote">це 6 упаковок (8.28 м²)</span>
+                    <span id="resBoxesNote">це 6 уп. (8.28 м²)</span>
                 </div>
 
                 <ul class="result-list">
@@ -124,21 +126,36 @@
                     </li>
                     <li>
                         <span>Хрестики / клинці СВП (орієнтовно):</span>
-                        <strong id="resCrosses">~95 шт.</strong>
+                        <strong id="resCrosses">~92 шт.</strong>
                     </li>
-                               </ul>
+                </ul>
 
-                <button class="btn-copy" id="copyBtn">📋 Скопіювати розрахунок</button>
+                <button class="btn-copy" id="copyBtn" onclick="copyResults()">📋 Скопіювати розрахунок</button>
 
-                                <div class="result-next-steps">
+                <!-- Рекламний блок під результатом -->
+                <div class="ad-container">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-7994796927762049"
+                         data-ad-slot="7002562937"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+
+                <div class="result-next-steps">
                     <div class="result-next-title">Також знадобиться для укладання:</div>
                     <div class="result-next-links">
                         <a href="kley.html" class="result-next-link">
-                            <span>🧱 Плитковий клей</span>
+                            <span>🧱 Розрахунок плиткового клею</span>
                             <span class="arrow">&rarr;</span>
                         </a>
                         <a href="tepla-pidloga.html" class="result-next-link">
-                            <span>🔥 Тепла підлога</span>
+                            <span>🔥 Тепла підлога під плитку</span>
+                            <span class="arrow">&rarr;</span>
+                        </a>
+                        <a href="styazhka.html" class="result-next-link">
+                            <span>🏗 Стяжка та вирівнювання основи</span>
                             <span class="arrow">&rarr;</span>
                         </a>
                     </div>
@@ -146,80 +163,81 @@
 
             </div>
         </div>
-
         <article class="seo-article">
-            <h2>Поради перед купівлею керамічної плитки</h2>
-            <p>Керамічна плитка та керамограніт випускаються партіями (тонами та калібрами), які можуть незначно відрізнятися за відтінком на 1–2 мм за розміром. Тому критично важливо купити весь об'єм одразу із запасом.</p>
+            <h2>Стандартні розміри керамічної плитки та керамограніту</h2>
+            <p>Щоб правильно виконати розрахунок кількості штук і квадратних метрів, важливо враховувати номінальний та фактичний (калібрований) формат плитки. У таблиці наведено найпоширеніші <strong>розміри керамічної плитки</strong> для підлоги, стін і кухонного фартуха:</p>
+
+            <div style="overflow-x: auto; margin: 1.5rem 0;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+                    <thead>
+                        <tr style="background-color: #f3f4f6; border-bottom: 2px solid #cbd5e1;">
+                            <th style="padding: 12px; border: 1px solid #cbd5e1;">Призначення</th>
+                            <th style="padding: 12px; border: 1px solid #cbd5e1;">Популярні розміри (см)</th>
+                            <th style="padding: 12px; border: 1px solid #cbd5e1;">Площа 1 плитки</th>
+                            <th style="padding: 12px; border: 1px solid #cbd5e1;">Кількість у 1 м²</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 12px; border: 1px solid #cbd5e1;"><strong>Кухонний фартух («кабанчик» / квадрат)</strong></td>
+                            <td style="padding: 12px; border: 1px solid #cbd5e1;">10×10, 10×20, 7,5×15, 10×30</td>
+                            <td style="padding: 12px; border: 1px solid #cbd5e1;">0,01 – 0,03 м²</td>
+                            <td style="padding: 12px; border: 1px solid #cbd5e1;">33,3 – 100 шт.</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px; border: 1px solid #cbd5e1;"><strong>Стіни ванної кімнати та санвузла</strong></td>
+                            <td style="padding: 12px; border: 1px solid #cbd5e1;">20×30, 25×40, 30×60, 25×75</td>
+                            <td style="padding: 12px; border: 1px solid #cbd5e1;">0,06 – 0,1875 м²</td>
+                            <td style="padding: 12px; border: 1px solid #cbd5e1;">5,3 – 16,7 шт.</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px; border: 1px solid #cbd5e1;"><strong>Підлога (класичний квадрат)</strong></td>
+                            <td style="padding: 12px; border: 1px solid #cbd5e1;">30×30, 40×40, 45×45, 60×60</td>
+                            <td style="padding: 12px; border: 1px solid #cbd5e1;">0,09 – 0,36 м²</td>
+                            <td style="padding: 12px; border: 1px solid #cbd5e1;">2,78 – 11,1 шт.</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px; border: 1px solid #cbd5e1;"><strong>Керамограніт «під дерево» (планка)</strong></td>
+                            <td style="padding: 12px; border: 1px solid #cbd5e1;">15×60, 15×90, 20×120</td>
+                            <td style="padding: 12px; border: 1px solid #cbd5e1;">0,09 – 0,24 м²</td>
+                            <td style="padding: 12px; border: 1px solid #cbd5e1;">4,17 – 11,1 шт.</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px; border: 1px solid #cbd5e1;"><strong>Великоформатний керамограніт</strong></td>
+                            <td style="padding: 12px; border: 1px solid #cbd5e1;">60×120, 80×80, 120×120</td>
+                            <td style="padding: 12px; border: 1px solid #cbd5e1;">0,64 – 1,44 м²</td>
+                            <td style="padding: 12px; border: 1px solid #cbd5e1;">0,69 – 1,56 шт.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Який запас плитки брати залежно від способу укладання</h3>
             <ul>
-                <li><strong>Чим більша плитка, тим більше відходів:</strong> для формату 1200×600 мм у маленькому санвузлі запас на підрізування часто сягає 15%, оскільки великі обрізки важко використати повторно.</li>
-                <li><strong>Перевіряйте калібр на коробках:</strong> перед оплатою переконайтеся, що на всіх упаковках вказано однаковий номер партії (тон) та калібр.</li>
+                <li><strong>Пряма розкладка (шов у шов):</strong> оптимальний запас становить <strong>5–7%</strong> для просторих прямокутних кімнат або <strong>10%</strong> для невеликих санвузлів із великою кількістю кутів, ніш і труб.</li>
+                <li><strong>Укладання «в розбіжку» (цеглинкою):</strong> додавайте <strong>10%</strong>, оскільки кожен другий ряд потребує підрізки на початку та в кінці стіни.</li>
+                <li><strong>Діагональна схема (під кутом 45°) або «ялинкою»:</strong> закладайте <strong>12–15% запасу</strong> через значну кількість трикутних обрізків біля стін.</li>
+                <li><strong>Великий формат (60×120 см і більше):</strong> запас рахуйте поштучно (мінімум +2–3 цілі плитки), оскільки при підрізці вузьких смуг чи вирізанні отворів під інсталяцію високий ризик сколу.</li>
+            </ul>
+
+            <h3>Практичні поради перед закупівлею матеріалів</h3>
+            <ul>
+                <li><strong>Звіряйте тон і калібр на коробках:</strong> навіть в межах однієї колекції плитка з різних партій може відрізнятися відтінком (тоном) та реальним розміром на 1–3 мм (калібром). Купуйте всю площу з однієї партії та завжди залишайте 2–3 плитки про запас на випадок ремонту в майбутньому.</li>
+                <li><strong>Ректифікована плитка (безшовна):</strong> плитка з обрізаними на заводі краями дозволяє робити мінімальний шов <strong>1,5–2 мм</strong>, тоді як для звичайної кераміки зі скругленою фаскою оптимальна ширина хрестиків становить <strong>2,5–3 мм</strong>.</li>
+                <li><strong>Витрата затирки (фуги):</strong> для стандартної плитки 30×60 см зі швом 2 мм витрата цементної або епоксидної затирки становить приблизно <strong>0,25–0,35 кг/м²</strong>, а для дрібного формату 10×10 см зростає до <strong>0,8–1,0 кг/м²</strong>.</li>
             </ul>
         </article>
-        
-<section class="seo-content" style="margin-top: 2.5rem;">
-  <h2>Стандартні розміри керамічної плитки та керамограніту</h2>
-  <p>Щоб правильно виконати розрахунок кількості штук і квадратних метрів, важливо враховувати номінальний та фактичний (калібрований) формат плитки. У таблиці наведено найпоширеніші <strong>розміри керамічної плитки</strong> для підлоги, стін і фартуха:</p>
 
-  <div style="overflow-x: auto; margin: 1.5rem 0;">
-    <table style="width: 100%; border-collapse: collapse; text-align: left;">
-      <thead>
-        <tr style="background-color: #f3f4f6; border-bottom: 2px solid #e5e7eb;">
-          <th style="padding: 12px;">Призначення</th>
-          <th style="padding: 12px;">Популярні розміри (см)</th>
-          <th style="padding: 12px;">Площа 1 плитки</th>
-          <th style="padding: 12px;">Кількість у 1 м²</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr style="border-bottom: 1px solid #e5e7eb;">
-          <td style="padding: 12px;"><strong>Кухонний фартух («кабанчик» / квадрат)</strong></td>
-          <td style="padding: 12px;">10×10, 10×20, 7,5×15, 10×30</td>
-          <td style="padding: 12px;">0,01 – 0,03 м²</td>
-          <td style="padding: 12px;">33,3 – 100 шт.</td>
-        </tr>
-        <tr style="border-bottom: 1px solid #e5e7eb;">
-          <td style="padding: 12px;"><strong>Стіни ванної кімнати та санвузла</strong></td>
-          <td style="padding: 12px;">20×30, 25×40, 30×60, 25×75</td>
-          <td style="padding: 12px;">0,06 – 0,1875 м²</td>
-          <td style="padding: 12px;">5,3 – 16,7 шт.</td>
-        </tr>
-        <tr style="border-bottom: 1px solid #e5e7eb;">
-          <td style="padding: 12px;"><strong>Підлога (класичний квадрат)</strong></td>
-          <td style="padding: 12px;">30×30, 40×40, 45×45, 60×60</td>
-          <td style="padding: 12px;">0,09 – 0,36 м²</td>
-          <td style="padding: 12px;">2,78 – 11,1 шт.</td>
-        </tr>
-        <tr style="border-bottom: 1px solid #e5e7eb;">
-          <td style="padding: 12px;"><strong>Керамограніт «під дерево» (планка)</strong></td>
-          <td style="padding: 12px;">15×60, 15×90, 20×120</td>
-          <td style="padding: 12px;">0,09 – 0,24 м²</td>
-          <td style="padding: 12px;">4,17 – 11,1 шт.</td>
-        </tr>
-        <tr>
-          <td style="padding: 12px;"><strong>Великоформатний керамограніт</strong></td>
-          <td style="padding: 12px;">60×120, 80×80, 120×120</td>
-          <td style="padding: 12px;">0,64 – 1,44 м²</td>
-          <td style="padding: 12px;">0,69 – 1,56 шт.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3>Який запас плитки брати залежно від способу укладання</h3>
-  <ul>
-    <li><strong>Пряма розкладка (шов у шов):</strong> оптимальний запас становить <strong>5–7%</strong> для просторих прямокутних кімнат або <strong>10%</strong> для невеликих санвузлів із великою кількістю кутів, ніш і труб.</li>
-    <li><strong>Укладання «в розбіжку» (цеглинкою):</strong> додавайте <strong>10%</strong>, оскільки кожен другий ряд потребує підрізки на початку та в кінці стіни.</li>
-    <li><strong>Діагональна схема (під кутом 45°) або «ялинкою»:</strong> закладайте <strong>12–15% запасу</strong> через значну кількість трикутних обрізків біля стін.</li>
-    <li><strong>Великий формат (60×120 см і більше):</strong> запас рахуйте поштучно (мінімум +2–3 цілі плитки), оскільки при підрізці вузьких смуг чи вирізанні отворів під інсталяцію високий ризик сколу.</li>
-  </ul>
-
-  <h3>Практичні поради перед закупівлею матеріалів</h3>
-  <ul>
-    <li><strong>Звіряйте тон і калібр на коробках:</strong> навіть в межах однієї колекції плитка з різних партій може відрізнятися відтінком (тоном) та реальним розміром на 1–3 мм (калібром). Купуйте всю площу з однієї партії та завжди залишайте 2–3 плитки про запас на випадок ремонту в майбутньому.</li>
-    <li><strong>Ректифікована плитка (безшовна):</strong> плитка з обрізаними на заводі краями дозволяє робити мінімальний шов <strong>1,5–2 мм</strong>, тоді як для звичайної кераміки зі скругленою фаскою оптимальна ширина хрестиків становить <strong>2,5–3 мм</strong>.</li>
-    <li><strong>Витрата затирки (фуги):</strong> для стандартної плитки 30×60 см зі швом 2 мм витрата цементної або епоксидної затирки становить приблизно <strong>0,25–0,35 кг/м²</strong>, а для дрібного формату 10×10 см зростає до <strong>0,8–1,0 кг/м²</strong>.</li>
-  </ul>
-</section>
+        <!-- Нижній рекламний блок під SEO-статтею -->
+        <div class="ad-container">
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-7994796927762049"
+                 data-ad-slot="2499764036"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
 
     </main>
 
@@ -228,8 +246,7 @@
             <p>&copy; 2026 БудКальк — Усі будівельні розрахунки в одному місці.</p>
         </div>
     </footer>
-
-            <script>
+    <script>
         function applyTilePreset() {
             const preset = document.getElementById('tilePreset').value;
             if (preset !== 'custom') {
@@ -266,6 +283,34 @@
             document.getElementById('resBoxes').textContent = boxes + ' уп.';
             document.getElementById('resCrosses').textContent = '~' + crosses + ' шт.';
         }
+
+        function copyResults() {
+            const tiles = document.getElementById('resTiles').textContent;
+            const note = document.getElementById('resBoxesNote').textContent;
+            const area = document.getElementById('resSurfaceArea').textContent;
+            const tileL = document.getElementById('tileLength').value;
+            const tileW = document.getElementById('tileWidth').value;
+
+            const text = `Розрахунок керамічної плитки (БудКальк):\n` +
+                         `• Формат плитки: ${tileL} × ${tileW} мм\n` +
+                         `• Площа поверхні: ${area}\n` +
+                         `• Необхідно придбати: ${tiles} (${note})\n` +
+                         `• Хрестики / СВП: ${document.getElementById('resCrosses').textContent}`;
+
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.getElementById('copyBtn');
+                const orig = btn.textContent;
+                btn.textContent = '✅ Скопійовано в буфер!';
+                setTimeout(() => { btn.textContent = orig; }, 2000);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            calculateTile();
+            document.querySelectorAll('.calc-form-box input, .calc-form-box select').forEach(el => {
+                el.addEventListener('input', calculateTile);
+            });
+        });
     </script>
     <script src="../js/common.js"></script>
 </body>
