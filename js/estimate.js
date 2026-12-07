@@ -576,4 +576,275 @@
         text += '\nРозраховано на https://bud-calc.com.ua';
         return text;
     }
+    function printFullEstimate() {
+        const list = getEstimate();
+        if (list.length === 0) return;
+
+        let sheet = document.getElementById('bcPrintSheet');
+        if (!sheet) {
+            sheet = document.createElement('div');
+            sheet.id = 'bcPrintSheet';
+            sheet.style.display = 'none';
+            document.body.appendChild(sheet);
+        }
+        sheet.innerHTML = '';
+
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'max-width:750px;margin:0 auto;padding:20px;';
+
+        const h1 = document.createElement('h1');
+        h1.style.cssText = 'font-size:20px;margin:0 0 4px;';
+        h1.textContent = 'Зведений кошторис матеріалів — БудКальк';
+
+        const meta = document.createElement('div');
+        meta.style.cssText = 'font-size:12px;color:#555;margin-bottom:16px;';
+        meta.textContent = 'Дата формування: ' + new Date().toLocaleDateString('uk-UA') + ' | Сайт: bud-calc.com.ua';
+
+        wrap.append(h1, meta);
+
+        let totalSum = 0;
+        list.forEach(function (item, idx) {
+            if (item.cost > 0) totalSum += item.cost;
+
+            const row = document.createElement('div');
+            row.style.cssText = 'border-bottom:1px solid #ccc;padding:10px 0;';
+
+            const title = document.createElement('div');
+            title.style.cssText = 'font-weight:bold;font-size:15px;';
+            title.textContent = (idx + 1) + '. ' + item.title + (item.roomNote ? ' — ' + item.roomNote : '');
+
+            const main = document.createElement('div');
+            main.style.cssText = 'margin:4px 0;font-size:14px;';
+            main.textContent = item.mainText;
+
+            const ul = document.createElement('ul');
+            ul.style.cssText = 'margin:4px 0;padding-left:18px;font-size:13px;';
+            item.details.forEach(function (d) {
+                const li = document.createElement('li');
+                li.textContent = d;
+                ul.appendChild(li);
+            });
+
+            row.append(title, main, ul);
+
+            if (item.cost > 0) {
+                const cost = document.createElement('div');
+                cost.style.cssText = 'margin-top:4px;font-weight:bold;';
+                cost.textContent = 'Орієнтовна вартість: ' + formatMoney(item.cost) + ' грн';
+                row.appendChild(cost);
+            }
+            wrap.appendChild(row);
+        });
+
+        if (totalSum > 0) {
+            const totalDiv = document.createElement('div');
+            totalDiv.style.cssText = 'margin-top:16px;font-size:17px;font-weight:bold;text-align:right;';
+            totalDiv.textContent = 'Разом за кошторисом: ' + formatMoney(totalSum) + ' грн';
+            wrap.appendChild(totalDiv);
+        }
+
+        sheet.appendChild(wrap);
+        document.body.classList.add('bc-printing-estimate');
+        window.print();
+        setTimeout(function () {
+            document.body.classList.remove('bc-printing-estimate');
+        }, 500);
+    }
+
+    function openModal() {
+        let backdrop = document.getElementById('bcEstimateModal');
+        if (!backdrop) {
+            backdrop = document.createElement('div');
+            backdrop.id = 'bcEstimateModal';
+            backdrop.className = 'bc-modal-backdrop';
+
+            const modal = document.createElement('div');
+            modal.className = 'bc-modal';
+
+            const head = document.createElement('div');
+            head.className = 'bc-modal-head';
+
+            const h2 = document.createElement('h2');
+            h2.textContent = '📋 Зведений кошторис об\'єкта';
+
+            const closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'bc-modal-close';
+            closeBtn.textContent = '×';
+            closeBtn.addEventListener('click', function () {
+                backdrop.classList.remove('open');
+            });
+
+            head.append(h2, closeBtn);
+
+            const body = document.createElement('div');
+            body.className = 'bc-modal-body';
+            body.id = 'bcModalBody';
+
+            const foot = document.createElement('div');
+            foot.className = 'bc-modal-foot';
+            foot.id = 'bcModalFoot';
+
+            modal.append(head, body, foot);
+            backdrop.appendChild(modal);
+            document.body.appendChild(backdrop);
+
+            backdrop.addEventListener('click', function (e) {
+                if (e.target === backdrop) backdrop.classList.remove('open');
+            });
+        }
+
+        renderModalContent();
+        backdrop.classList.add('open');
+    }
+    function renderModalContent() {
+        const body = document.getElementById('bcModalBody');
+        const foot = document.getElementById('bcModalFoot');
+        if (!body || !foot) return;
+
+        body.innerHTML = '';
+        foot.innerHTML = '';
+
+        const list = getEstimate();
+        if (list.length === 0) {
+            const empty = document.createElement('p');
+            empty.style.cssText = 'text-align:center;color:#64748b;padding:24px 0;';
+            empty.textContent = 'Кошторис поки що порожній. Розрахуйте потрібні матеріали на сторінках калькуляторів і натисніть «Додати в кошторис об\'єкта».';
+            body.appendChild(empty);
+            return;
+        }
+
+        let totalSum = 0;
+        list.forEach(function (item, idx) {
+            if (item.cost > 0) totalSum += item.cost;
+
+            const card = document.createElement('div');
+            card.className = 'bc-est-item';
+
+            const top = document.createElement('div');
+            top.className = 'bc-est-item-top';
+
+            const titleWrap = document.createElement('div');
+            const titleEl = document.createElement('div');
+            titleEl.className = 'bc-est-item-title';
+            titleEl.textContent = (idx + 1) + '. ' + item.title;
+            titleWrap.appendChild(titleEl);
+
+            if (item.roomNote) {
+                const tag = document.createElement('div');
+                tag.className = 'bc-est-room-tag';
+                tag.textContent = '📍 ' + item.roomNote;
+                titleWrap.appendChild(tag);
+            }
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'bc-est-del';
+            delBtn.textContent = 'Видалити';
+            delBtn.addEventListener('click', function () {
+                const updated = getEstimate().filter(function (x) { return x.id !== item.id; });
+                saveEstimate(updated);
+                renderModalContent();
+            });
+
+            top.append(titleWrap, delBtn);
+
+            const mainEl = document.createElement('div');
+            mainEl.className = 'bc-est-main';
+            mainEl.textContent = item.mainText;
+
+            const ul = document.createElement('ul');
+            ul.className = 'bc-est-details';
+            item.details.forEach(function (d) {
+                const li = document.createElement('li');
+                li.textContent = d;
+                ul.appendChild(li);
+            });
+
+            card.append(top, mainEl, ul);
+
+            if (item.cost > 0) {
+                const costEl = document.createElement('div');
+                costEl.className = 'bc-est-cost';
+                costEl.textContent = '💰 ' + formatMoney(item.cost) + ' грн';
+                card.appendChild(costEl);
+            }
+
+            const link = document.createElement('a');
+            link.href = item.url;
+            link.className = 'bc-est-link';
+            link.textContent = '✏️ Відкрити та змінити розрахунок';
+            card.appendChild(link);
+
+            body.appendChild(card);
+        });
+
+        const totalBar = document.createElement('div');
+        totalBar.className = 'bc-total-bar';
+        const countSpan = document.createElement('span');
+        countSpan.textContent = 'Позицій: ' + list.length;
+        const sumSpan = document.createElement('span');
+        sumSpan.textContent = totalSum > 0 ? 'Разом: ' + formatMoney(totalSum) + ' грн' : '';
+        totalBar.append(countSpan, sumSpan);
+
+        const grid = document.createElement('div');
+        grid.className = 'bc-actions-grid';
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'bc-act-btn';
+        copyBtn.style.background = '#ea580c';
+        copyBtn.textContent = '📋 Скопіювати все';
+        copyBtn.addEventListener('click', function () {
+            navigator.clipboard.writeText(buildFullEstimateText());
+            copyBtn.textContent = '✅ Скопійовано!';
+            setTimeout(function () { copyBtn.textContent = '📋 Скопіювати все'; }, 2000);
+        });
+
+        const printBtn = document.createElement('button');
+        printBtn.type = 'button';
+        printBtn.className = 'bc-act-btn';
+        printBtn.style.background = '#475569';
+        printBtn.textContent = '🖨️ Друк / PDF';
+        printBtn.addEventListener('click', printFullEstimate);
+
+        const tgBtn = document.createElement('button');
+        tgBtn.type = 'button';
+        tgBtn.className = 'bc-act-btn';
+        tgBtn.style.background = '#24A1DE';
+        tgBtn.textContent = '✈️ Telegram';
+        tgBtn.addEventListener('click', function () {
+            const text = buildFullEstimateText();
+            window.open('https://t.me' + encodeURIComponent('https://bud-calc.com.ua') + '&text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
+        });
+
+        const vbBtn = document.createElement('button');
+        vbBtn.type = 'button';
+        vbBtn.className = 'bc-act-btn';
+        vbBtn.style.background = '#7360F2';
+        vbBtn.textContent = '💬 Viber';
+        vbBtn.addEventListener('click', function () {
+            window.location.href = 'viber://forward?text=' + encodeURIComponent(buildFullEstimateText());
+        });
+
+        grid.append(copyBtn, printBtn, tgBtn, vbBtn);
+
+        const clearWrap = document.createElement('div');
+        clearWrap.style.cssText = 'text-align:right;margin-top:8px;';
+        const clearBtn = document.createElement('button');
+        clearBtn.type = 'button';
+        clearBtn.style.cssText = 'background:none;border:none;color:#94a3b8;font-size:0.8rem;text-decoration:underline;cursor:pointer;';
+        clearBtn.textContent = 'Очистити весь кошторис';
+        clearBtn.addEventListener('click', function () {
+            saveEstimate([]);
+            renderModalContent();
+        });
+        clearWrap.appendChild(clearBtn);
+
+        foot.append(totalBar, grid, clearWrap);
+    }
+
+    renderHeaderBadge();
+    injectAddButton();
+})();
 
