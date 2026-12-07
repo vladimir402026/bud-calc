@@ -324,13 +324,14 @@ document.addEventListener('DOMContentLoaded', function() {
     document.head.appendChild(adsScript);
   }
 })();
-   // Підключення модуля «Зведений кошторис об'єкта»
+    // Підключення модуля «Зведений кошторис об'єкта»
   if (!document.querySelector('script[src*="estimate.js"]')) {
     const isSub = /\/(stiny|pidloga|inzheneriya|zagalni)\//.test(window.location.pathname);
     const estScript = document.createElement('script');
-    estScript.src = (isSub ? '../' : '') + 'js/estimate.js';
+    estScript.src = (isSub ? '../' : '') + 'js/estimate.js?v=3';
     document.body.appendChild(estScript);
   }
+
 
 
 });
