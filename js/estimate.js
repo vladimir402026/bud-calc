@@ -137,7 +137,8 @@
             const hd = Object.assign(document.createElement('div'), { className: 'bc-mhead' });
             const cl = Object.assign(document.createElement('button'), { textContent: '×', style: 'background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer' });
             cl.onclick = () => bg.classList.remove('open');
-hd.append(Object.assign(document.createElement('h2'), { textContent: '📋 Зведений кошторис об'єкта', style: 'margin:0;font-size:1.05rem' }), cl);
+hd.append(Object.assign(document.createElement('h2'), { textContent: '📋 Зведений кошторис об\'єкта', style: 'margin:0;font-size:1.05rem' }), cl);
+
 mdl.append(hd, Object.assign(document.createElement('div'), { id: 'bcMBody', className: 'bc-mbody' }), Object.assign(document.createElement('div'), { id: 'bcMFoot', className: 'bc-mfoot' }));
 bg.append(mdl); document.body.append(bg);
 }
@@ -176,7 +177,8 @@ const g = Object.assign(document.createElement('div'), { className: 'bc-grid' })
 const mkBtn = (txt, bg, fn) => Object.assign(document.createElement('button'), { type: 'button', className: 'bc-abtn', textContent: txt, style: 'background:' + bg, onclick: fn });
 const cp = mkBtn('📋 Скопіювати все', '#ea580c', () => { navigator.clipboard.writeText(buildText()); cp.textContent = '✅ Скопійовано!'; setTimeout(() => cp.textContent = '📋 Скопіювати все', 2000); });
 const pr = mkBtn('🖨️ Друк / PDF', '#475569', printEst);
-const tg = mkBtn('✈️ Telegram', '#24A1DE', () => window.open('t.me' + encodeURIComponent('bud-calc.com.ua') + '&text=' + encodeURIComponent(buildText()), '_blank', 'noopener'));
+const tg = mkBtn('✈️ Telegram', '#24A1DE', () => window.open('https://t.me' + encodeURIComponent('https://bud-calc.com.ua') + '&text=' + encodeURIComponent(buildText()), '_blank', 'noopener'));
+
 const vb = mkBtn('💬 Viber', '#7360F2', () => location.href = 'viber://forward?text=' + encodeURIComponent(buildText()));
 g.append(cp, pr, tg, vb);
 const clr = Object.assign(document.createElement('button'), { textContent: 'Очистити все', style: 'background:none;border:none;color:#94a3b8;font-size:.8rem;text-decoration:underline;cursor:pointer;float:right;margin-top:8px', onclick: () => { saveList([]); renderModal(); } });
