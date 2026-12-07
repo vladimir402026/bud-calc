@@ -177,7 +177,12 @@ const g = Object.assign(document.createElement('div'), { className: 'bc-grid' })
 const mkBtn = (txt, bg, fn) => Object.assign(document.createElement('button'), { type: 'button', className: 'bc-abtn', textContent: txt, style: 'background:' + bg, onclick: fn });
 const cp = mkBtn('📋 Скопіювати все', '#ea580c', () => { navigator.clipboard.writeText(buildText()); cp.textContent = '✅ Скопійовано!'; setTimeout(() => cp.textContent = '📋 Скопіювати все', 2000); });
 const pr = mkBtn('🖨️ Друк / PDF', '#475569', printEst);
-const tg = mkBtn('✈️ Telegram', '#24A1DE', () => window.open('https://t.me' + encodeURIComponent('https://bud-calc.com.ua') + '&text=' + encodeURIComponent(buildText()), '_blank', 'noopener'));
+const tg = mkBtn('✈️ Telegram', '#24A1DE', () => {
+    const u = 'https://bud-calc.com.ua';
+    const t = buildText();
+    window.open('https://t.me' + '/share/url?url=' + encodeURIComponent(u) + '&text=' + encodeURIComponent(t), '_blank', 'noopener,noreferrer');
+});
+
 
 const vb = mkBtn('💬 Viber', '#7360F2', () => location.href = 'viber://forward?text=' + encodeURIComponent(buildText()));
 g.append(cp, pr, tg, vb);
