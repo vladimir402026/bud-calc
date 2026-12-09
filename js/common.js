@@ -310,7 +310,7 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', function() {
   const footerP = document.querySelector('.footer p');
   if (footerP && !footerP.innerHTML.includes('privacy.html')) {
-    const isSubfolder = /\/(stiny|pidloga|inzheneriya|zagalni)\//.test(window.location.pathname);
+    const isSubfolder = /\/(stiny|pidloga|inzheneriya|zagalni|statti)\//.test(window.location.pathname);
     const prefix = isSubfolder ? '../' : '';
     footerP.innerHTML += ` | <a href="${prefix}about.html" style="color: inherit; text-decoration: underline;">Про проєкт</a> | <a href="${prefix}privacy.html" style="color: inherit; text-decoration: underline;">Політика конфіденційності</a>`;
   }
@@ -326,7 +326,7 @@ document.addEventListener('DOMContentLoaded', function() {
 })();
     // Підключення модуля «Зведений кошторис об'єкта»
   if (!document.querySelector('script[src*="estimate.js"]')) {
-    const isSub = /\/(stiny|pidloga|inzheneriya|zagalni)\//.test(window.location.pathname);
+    const isSub = /\/(stiny|pidloga|inzheneriya|zagalni|statti)\//.test(window.location.pathname);
     const estScript = document.createElement('script');
     estScript.src = (isSub ? '../' : '') + 'js/estimate.js?v=3';
     document.body.appendChild(estScript);
