@@ -319,7 +319,7 @@ document.addEventListener('DOMContentLoaded', function() {
   if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
     var adsScript = document.createElement('script');
     adsScript.async = true;
-    adsScript.src = 'https://googlesyndication.com';
+   adsScript.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7994796927762049';
     adsScript.crossOrigin = 'anonymous';
     document.head.appendChild(adsScript);
   }
