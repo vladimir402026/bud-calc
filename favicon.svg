@@ -1,0 +1,28 @@
+<svg xmlns="http://w3.org" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="rulerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Фон із заокругленими кутами -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bgGrad)"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#3b82f6" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <!-- Тонка інженерна сітка на фоні -->
+  <path d="M16 4v56M32 4v56M48 4v56M4 16h56M4 32h56M4 48h56" stroke="#93c5fd" stroke-opacity="0.12" stroke-width="1"/>
+
+  <!-- Будівельний косинець із вирізом усередині -->
+  <path fill-rule="evenodd" d="M15 13 L51 49 L15 49 Z M22 27 L37 42 L22 42 Z" fill="url(#rulerGrad)"/>
+
+  <!-- Міліметрові поділки на вертикальній шкалі косинця -->
+  <line x1="15" y1="22" x2="18.5" y2="22" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="15" y1="28" x2="20" y2="28" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="15" y1="34" x2="18.5" y2="34" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="15" y1="40" x2="20" y2="40" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
