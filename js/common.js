@@ -1,4 +1,13 @@
 (function() {
+    if (!document.querySelector('link[rel="icon"]')) {
+        const link = document.createElement('link');
+        link.rel = 'icon';
+        link.type = 'image/svg+xml';
+        link.href = '/favicon.svg';
+        document.head.appendChild(link);
+    }
+})();
+(function() {
   let path = window.location.pathname;
 
   // 0. Відрізаємо префікс репозиторію /bud-calc, якщо сторінку відкрили через github.io
