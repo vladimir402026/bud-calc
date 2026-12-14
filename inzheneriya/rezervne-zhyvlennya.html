@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор резервного живлення квартири та будинку — підбір інвертора, АКБ та зарядної станції | БудКальк</title>
+    <meta name="description" content="Онлайн-калькулятор розрахунку потужності інвертора, зарядної станції (EcoFlow, Bluetti) та ємності акумулятора LiFePO4 / AGM з урахуванням пускових струмів приладів.">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .appliance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .app-card {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 12px;
+            background: #f8fafc;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            user-select: none;
+        }
+        .app-card.active {
+            border-color: #2563eb;
+            background: #eff6ff;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.12);
+        }
+        .app-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: #1e293b;
+        }
+        .app-card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 6px;
+            font-size: 0.78rem;
+            color: #64748b;
+        }
+        .app-qty-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 1px 6px;
+        }
+        .app-qty-btn {
+            background: none;
+            border: none;
+            font-weight: 700;
+            color: #2563eb;
+            cursor: pointer;
+            padding: 0 4px;
+            font-size: 0.95rem;
+        }
+        .custom-app-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        .result-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .result-mini-box {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+        }
+        .result-mini-box span {
+            display: block;
+            font-size: 0.78rem;
+            opacity: 0.9;
+        }
+        .result-mini-box strong {
+            display: block;
+            font-size: 1.25rem;
+            margin-top: 3px;
+        }
+        @media (max-width: 600px) {
+            .appliance-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .custom-app-row {
+                grid-template-columns: 1fr;
+            }
+            .result-split {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-container">
+            <a href="../index.html" class="logo">
+                <span class="logo-icon">📐</span>
+                <span class="logo-text">Буд<span class="accent">Кальк</span></span>
+            </a>
+            <nav class="nav">
+                <a href="../index.html#stiny">Стіни та стеля</a>
+                <a href="../index.html#pidloga">Підлога</a>
+                <a href="../index.html#inzheneriya">Інженерія</a>
+                <a href="../index.html#zagalni">Загальні</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumbs">
+            <a href="../index.html">Головна</a> &rarr; 
+            <a href="../index.html#inzheneriya">Інженерія, електрика та клімат</a> &rarr; 
+            <span>Резервне живлення</span>
+        </div>
+
+        <div class="page-header">
+            <h1>Калькулятор резервного живлення (інвертор та АКБ)</h1>
+            <p>Оберіть потрібні прилади у квартирі чи будинку, щоб розрахувати потужність інвертора з урахуванням пускових струмів та ємність акумулятора на заданий час автономності.</p>
+        </div>
+
+        <div class="calc-wrapper">
+            
+            <!-- Ліва частина: Інтерактивний конструктор навантаження -->
+            <div class="calc-form-box">
+                <div class="form-section-title">1. Оберіть прилади для живлення (натисніть на картку)</div>
+                <div class="appliance-grid" id="applianceGrid"></div>
+
+                <div class="form-section-title">2. Додатковий прилад (якщо немає у списку)</div>
+                <div class="custom-app-row">
+                    <div class="form-group" style="margin-bottom:0;">
+                        <input type="text" id="customName" placeholder="Напр. Кавоварка" oninput="calculateBackup()">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <input type="number" id="customWatt" placeholder="Потужність, Вт" min="0" max="10000" oninput="calculateBackup()">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <select id="customDuty" onchange="calculateBackup()">
+                            <option value="1">Постійно (100% часу)</option>
+                            <option value="0.2">Періодично (20% часу)</option>
+                            <option value="0.1">Короткочасно (5-10 хв)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section-title">3. Час автономності та тип акумулятора</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="hoursOff">Час роботи без світла (годин)</label>
+                        <input type="number" id="hoursOff" value="6" step="0.5" min="0.5" max="72" oninput="calculateBackup()">
+                    </div>
+                    <div class="form-group">
+                        <label for="batteryType">Тип акумулятора (глибина розряду)</label>
+                        <select id="batteryType" onchange="calculateBackup()">
+                            <option value="lifepo4" selected>LiFePO4 / Зарядна станція (DoD 90%)</option>
+                            <option value="gel">AGM / GEL свинцево-кислотний (DoD 55%)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="sysVoltage">Напруга збірки АКБ (для інвертора)</label>
+                        <select id="sysVoltage" onchange="calculateBackup()">
+                            <option value="12">12 В (системи до 1.5–2 кВт)</option>
+                            <option value="24" selected>24 В (системи 2–3.5 кВт)</option>
+                            <option value="48">48 В (системи 5+ кВт для будинку)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reserveMargin">Запас потужності інвертора</label>
+                        <select id="reserveMargin" onchange="calculateBackup()">
+                            <option value="1.2" selected>+20% (стандартний інженерний запас)</option>
+                            <option value="1.3">+30% (для тривалої роботи влітку)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn-calc" onclick="calculateBackup()">Розрахувати систему живлення</button>
+            </div>
+            <!-- Права частина: Результати -->
+            <div class="calc-result-box">
+                <div class="result-header">🔋 Параметри системи резерву</div>
+                
+                <div class="result-main-card">
+                    <span>Мінімальна потужність інвертора / станції</span>
+                    <strong id="resInverterKw">0.53 кВт</strong>
+                    <span id="resPeakNote">Піковий пусковий удар: до 0.74 кВт</span>
+                </div>
+
+                <div class="result-split">
+                    <div class="result-mini-box">
+                        <span>Ємність станції / батареї</span>
+                        <strong id="resEnergyWh">2 311 Вт·год</strong>
+                    </div>
+                    <div class="result-mini-box">
+                        <span>АКБ для <span id="lblSysVolt">24</span> В</span>
+                        <strong id="resBatteryAh">97 А·год</strong>
+                    </div>
+                </div>
+
+                <ul class="result-list">
+                    <li>
+                        <span>Одночасне навантаження (якщо все увімкнено):</span>
+                        <strong id="resTotalRunWatt">440 Вт</strong>
+                    </li>
+                    <li>
+                        <span>Середнє споживання за годину (з коеф. циклу):</span>
+                        <strong id="resAvgWatt">312 Вт·год/год</strong>
+                    </li>
+                    <li>
+                        <span>Рекомендований номінал АКБ на ринку:</span>
+                        <strong id="resMarketBat">100 А·год (24 В) LiFePO4</strong>
+                    </li>
+                    <li>
+                        <span>Автомат / рубильник вводу резерву (220 В):</span>
+                        <strong id="resSwitchAmp">10 А (перекидний I-0-II)</strong>
+                    </li>
+                </ul>
+
+                <button class="btn-copy" id="copyBtn" onclick="copyResults()">📋 Скопіювати розрахунок</button>
+
+                <div class="result-next-steps">
+                    <div class="result-next-title">Супутні розрахунки для щитка:</div>
+                    <div class="result-next-links">
+                        <a href="pereriz-kabelyu.html" class="result-next-link">
+                            <span>⚡ Переріз кабелю під навантаження</span>
+                            <span class="arrow">&rarr;</span>
+                        </a>
+                        <a href="radiatory.html" class="result-next-link">
+                            <span>🌡 Розрахунок радіаторів опалення</span>
+                            <span class="arrow">&rarr;</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <article class="seo-article">
+            <h2>Як правильно розрахувати потужність інвертора та ємність акумулятора</h2>
+            <p>Головна помилка при виборі зарядної станції (EcoFlow, Bluetti, Anker) або гібридного інвертора з акумулятором — просте додавання паспортної потужності приладів без урахування <strong>пускових струмів</strong> та <strong>циклічності роботи техніки</strong>. За правилами проєктування систем безперебійного живлення (ДБН В.2.5-23:2010 та ПУЕ) інвертор обирається за піковим навантаженням, а ємність батареї — за середньою енергією споживання за цикл.</p>
+
+            <h3>1. Формули розрахунку інвертора та батареї</h3>
+            <ul>
+                <li><strong>Номінальна потужність інвертора (P<sub>інв</sub>):</strong> сума номінальних потужностей усіх приладів, які можуть працювати одночасно, помножена на коефіцієнт запасу <code>1,2</code> (20% запасу потрібні, щоб інвертор не працював на межі можливостей і не перегрівався).</li>
+                <li><strong>Перевірка пускового струму (P<sub>пік</sub>):</strong> компресори холодильників, циркуляційні та свердловинні насоси в момент старту споживають у <strong>2,5–5 разів більше</strong> енергії протягом 0,5–2 секунд. Короткочасна пікова потужність інвертора повинна перекривати найбільший пусковий удар при одночасній роботі базових приладів.</li>
+                <li><strong>Необхідна ємність батареї (E, Вт·год):</strong> <code>E = (P<sub>середня</sub> × T) / (η<sub>інв</sub> × DoD)</code>, де <em>T</em> — час автономності в годинах; <em>η<sub>інв</sub></em> ≈ 0,90 (ККД інвертора при перетворенні 12/24/48 В у 220 В); <em>DoD</em> — допустима глибина розряду акумулятора (0,90 для LiFePO4 та 0,55 для свинцево-кислотних AGM/GEL).</li>
+                <li><strong>Переведення у Ампер-години (А·год):</strong> <code>C (Ah) = E (Wh) / U<sub>акб</sub></code>, де <em>U<sub>акб</sub></em> — напруга збірки (12 В, 24 В або 48 В).</li>
+            </ul>
+
+            <h3>2. Таблиця потужності та пускових коефіцієнтів побутових приладів</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Прилад</th>
+                        <th>Робоча потужність</th>
+                        <th>Пусковий коефіцієнт</th>
+                        <th>Коефіцієнт циклу (робота за год)</th>
+                        <th>Особливості живлення від резерву</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Wi-Fi роутер + термінал ONU</td>
+                        <td>15–25 Вт</td>
+                        <td>1.0</td>
+                        <td>100% (постійно)</td>
+                        <td>Можна живити напряму від міні-ДБЖ 12 В без інвертора</td>
+                    </tr>
+                    <tr>
+                        <td>Газовий двоконтурний котел</td>
+                        <td>110–150 Вт</td>
+                        <td>2.5 (насос)</td>
+                        <td>60–70%</td>
+                        <td>Обов'язкова «чиста синусоїда» та наскрізний нуль для фазозалежних котлів</td>
+                    </tr>
+                    <tr>
+                        <td>Холодильник (звичайний / інверторний)</td>
+                        <td>120–180 Вт</td>
+                        <td>3.5 / 1.5</td>
+                        <td>35–45%</td>
+                        <td>Компресор вмикається на 15–20 хв щогодини; звичайний має високий пуск</td>
+                    </tr>
+                    <tr>
+                        <td>LED-освітлення квартири</td>
+                        <td>40–100 Вт</td>
+                        <td>1.0</td>
+                        <td>80–100%</td>
+                        <td>Вмикайте лише потрібні зони для економії заряду</td>
+                    </tr>
+                    <tr>
+                        <td>Ноутбук + монітор</td>
+                        <td>80–140 Вт</td>
+                        <td>1.0</td>
+                        <td>90%</td>
+                        <td>Після повної зарядки ноутбука споживання падає до 30–45 Вт</td>
+                    </tr>
+                    <tr>
+                        <td>Свердловинний насос</td>
+                        <td>800–1200 Вт</td>
+                        <td>3.5–4.0</td>
+                        <td>10% (короткочасно)</td>
+                        <td>Потребує інвертора від 3–5 кВт або пристрою плавного пуску</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>3. Приклад розрахунку для двокімнатної квартири на 6 годин</h3>
+            <p>Завдання: забезпечити роботу газового котла (130 Вт), холодильника (150 Вт), роутера з оптикою (20 Вт), LED-світла (50 Вт) та одного ноутбука (90 Вт) протягом <strong>6 годин</strong> від батареї <strong>LiFePO4 24 В</strong>:</p>
+            <ul>
+                <li><strong>Одночасне навантаження:</strong> <code>130 + 150 + 20 + 50 + 90 = 440 Вт</code>. Із запасом 20% мінімальний інвертор — <strong>530 Вт</strong>, але з урахуванням пуску холодильника (<code>150 × 3 = 450 Вт</code>) потрібен інвертор номіналом від <strong>1,0 кВт</strong> (з піком до 1,5–2 кВт).</li>
+                <li><strong>Середня витрата за годину (з урахуванням пауз холодильника та котла):</strong> <code>(130×0.7) + (150×0.4) + 20 + (50×0.9) + (90×0.9) = 297 Вт·год</code> за кожну годину.</li>
+                <li><strong>Необхідний запас енергії на 6 годин:</strong> <code>(297 × 6) / (0.9 × 0.9) = 2200 Вт·год</code> (наприклад, зарядна станція на 2 кВт·год або батарея <strong>LiFePO4 24 В 100 А·год</strong>, яка має чисту ємність 2560 Вт·год).</li>
+            </ul>
+
+            <h3>4. Правила безпечного підключення інвертора до квартирного щитка</h3>
+            <ul>
+                <li><strong>Тільки через трипозиційний перекидний рубильник (I-0-II):</strong> категорично заборонено вмикати інвертор або зарядну станцію у звичайну розетку кабелем «вилка-вилка». Зустрічна напруга при появі світла миттєво спалить інвертор і може вразити струмом електрика на лінії.</li>
+                <li><strong>Вибір напруги системи (12 В / 24 В / 48 В):</strong> для систем потужністю понад 1,5–2 кВт не використовуйте батареї 12 В — струми сягатимуть 150–200 А, що вимагає надтовстих зварювальних кабелів і викликає великі втрати на нагрів. Для 2–3 кВт оптимально 24 В, для 5 кВт і вище — 48 В.</li>
+                <li><strong>Чиста синусоїда:</strong> для газових котлів, циркуляційних насосів та холодильників підходять виключно інвертори з <em>чистою синусоїдою</em> (Pure Sine Wave). Апроксимована синусоїда призводить до гудіння та перегріву обмоток двигунів.</li>
+            </ul>
+
+            <h3>Часті запитання (FAQ)</h3>
+            <ul>
+                <li><strong>Чому свинцево-кислотний акумулятор (AGM/GEL) розряджається швидше, ніж LiFePO4 такої ж ємності?</strong> Батарею AGM 12 В 100 А·год (номінал 1200 Вт·год) не можна розряджати більш ніж на 50–55% (реально доступно ~650 Вт·год), інакше вона втратить ресурс за 50–100 циклів. Літій-залізо-фосфатний АКБ (LiFePO4) безпечно віддає 90–95% ємності (~1100 Вт·год) і служить понад 3000–4000 циклів.</li>
+                <li><strong>Чи можна заживити від інвертора 3 кВт бойлер або пральну машину?</strong> Теоретично інвертор 3 кВт витримає бойлер 1,5–2 кВт, але бойлер за 1,5 години повністю розрядить стандартну батарею на 2,5 кВт·год. Нагрівальні прилади (бойлер, електрочайник, духову шафу) на час блекауту рекомендується виключати з резервної групи в щитку.</li>
+                <li><strong>Скільки часу заряджається акумулятор після появи світла?</strong> Якщо батарея має ємність 2500 Вт·год, а зарядний пристрій інвертора налаштований на струм 30 А при 24 В (потужність зарядки ~750 Вт), повний заряд займе близько 3,5–4 годин.</li>
+            </ul>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 БудКальк — Усі будівельні розрахунки в одному місці.</p>
+        </div>
+    </footer>
+
+    <script>
+        const appliances = [
+            { id: 'router', name: '🌐 Wi-Fi роутер + ONU', watt: 20, peak: 1.0, duty: 1.0, qty: 1 },
+            { id: 'boiler', name: '🔥 Газовий котел', watt: 130, peak: 2.5, duty: 0.7, qty: 1 },
+            { id: 'fridge', name: '❄️ Холодильник', watt: 150, peak: 3.0, duty: 0.4, qty: 1 },
+            { id: 'light', name: '💡 LED-освітлення (зона)', watt: 50, peak: 1.0, duty: 0.9, qty: 1 },
+            { id: 'laptop', name: '💻 Ноутбук / робоче місце', watt: 90, peak: 1.0, duty: 0.9, qty: 1 },
+            { id: 'tv', name: '📺 Телевізор', watt: 110, peak: 1.0, duty: 0.8, qty: 0 },
+            { id: 'pump', name: '💧 Свердловинний насос', watt: 900, peak: 3.5, duty: 0.1, qty: 0 },
+            { id: 'micro', name: '🍲 Мікрохвильовка', watt: 1100, peak: 1.1, duty: 0.08, qty: 0 }
+        ];
+
+        function renderAppliances() {
+            const grid = document.getElementById('applianceGrid');
+            grid.innerHTML = appliances.map((app, index) => `
+                <div class="app-card ${app.qty > 0 ? 'active' : ''}" onclick="toggleAppliance(${index})">
+                    <div class="app-card-top">
+                        <span>${app.name}</span>
+                    </div>
+                    <div class="app-card-meta">
+                        <span>${app.watt} Вт ${app.peak > 1 ? `· пуск ×${app.peak}` : ''}</span>
+                        <div class="app-qty-box" onclick="event.stopPropagation()">
+                            <button type="button" class="app-qty-btn" onclick="changeQty(${index}, -1)">−</button>
+                            <span>${app.qty}</span>
+                            <button type="button" class="app-qty-btn" onclick="changeQty(${index}, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleAppliance(index) {
+            appliances[index].qty = appliances[index].qty > 0 ? 0 : 1;
+            renderAppliances();
+            calculateBackup();
+        }
+
+        function changeQty(index, delta) {
+            const next = appliances[index].qty + delta;
+            if (next >= 0 && next <= 10) {
+                appliances[index].qty = next;
+                renderAppliances();
+                calculateBackup();
+            }
+        }
+
+        function calculateBackup() {
+            const hoursOff = parseFloat(document.getElementById('hoursOff').value) || 4;
+            const batteryType = document.getElementById('batteryType').value;
+            const sysVoltage = parseInt(document.getElementById('sysVoltage').value) || 24;
+            const reserveMargin = parseFloat(document.getElementById('reserveMargin').value) || 1.2;
+
+            const customWatt = parseFloat(document.getElementById('customWatt').value) || 0;
+            const customDuty = parseFloat(document.getElementById('customDuty').value) || 1.0;
+
+            let totalRunWatt = 0;
+            let avgHourlyWh = 0;
+            let maxStartupSurge = 0;
+
+            appliances.forEach(app => {
+                if (app.qty > 0) {
+                    const groupWatt = app.watt * app.qty;
+                    totalRunWatt += groupWatt;
+                    avgHourlyWh += groupWatt * app.duty;
+
+                    const extraSurge = app.watt * (app.peak - 1);
+                    if (extraSurge > maxStartupSurge) {
+                        maxStartupSurge = extraSurge;
+                    }
+                }
+            });
+
+            if (customWatt > 0) {
+                totalRunWatt += customWatt;
+                avgHourlyWh += customWatt * customDuty;
+            }
+
+            const recInverterWatt = totalRunWatt * reserveMargin;
+            const recInverterKw = recInverterWatt / 1000;
+            const peakTotalKw = (totalRunWatt + maxStartupSurge) / 1000;
+
+            const invEfficiency = 0.9;
+            const dod = batteryType === 'lifepo4' ? 0.9 : 0.55;
+
+            const requiredBatteryWh = (avgHourlyWh * hoursOff) / (invEfficiency * dod);
+            const requiredAh = requiredBatteryWh / sysVoltage;
+
+            const standardAh =;
+            const marketAh = standardAh.find(val => val >= requiredAh) || Math.ceil(requiredAh / 50) * 50;
+
+            const lineAmp = recInverterWatt / 220;
+            const breakers =;
+            const recBreaker = breakers.find(b => b >= lineAmp) || 63;
+
+            const batLabel = batteryType === 'lifepo4' ? 'LiFePO4' : 'AGM / GEL';
+
+            document.getElementById('resInverterKw').textContent = `${recInverterKw.toFixed(2)} кВт`;
+            document.getElementById('resPeakNote').textContent = `Піковий пусковий удар: до ${peakTotalKw.toFixed(2)} кВт`;
+            document.getElementById('resEnergyWh').textContent = `${Math.round(requiredBatteryWh).toLocaleString('uk-UA')} Вт·год`;
+            document.getElementById('lblSysVolt').textContent = sysVoltage;
+            document.getElementById('resBatteryAh').textContent = `${Math.ceil(requiredAh)} А·год`;
+            document.getElementById('resTotalRunWatt').textContent = `${Math.round(totalRunWatt)} Вт`;
+            document.getElementById('resAvgWatt').textContent = `${Math.round(avgHourlyWh)} Вт·год/год`;
+            document.getElementById('resMarketBat').textContent = `${marketAh} А·год (${sysVoltage} В) ${batLabel}`;
+            document.getElementById('resSwitchAmp').textContent = `${recBreaker} А (перекидний I-0-II)`;
+        }
+
+        renderAppliances();
+        calculateBackup();
+    </script>
+    <script src="../js/common.js"></script>
+</body>
+</html>
