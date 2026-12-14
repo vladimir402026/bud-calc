@@ -440,11 +440,11 @@
             const requiredBatteryWh = (avgHourlyWh * hoursOff) / (invEfficiency * dod);
             const requiredAh = requiredBatteryWh / sysVoltage;
 
-                       const standardAh =;
+                                 const standardAh = new Array(50, 100, 150, 200, 250, 300);
             const marketAh = standardAh.find(val => val >= requiredAh) || Math.ceil(requiredAh / 50) * 50;
 
             const lineAmp = recInverterWatt / 220;
-            const breakers =;
+            const breakers = new Array(6, 10, 16, 20, 25, 32, 40, 50, 63);
             const recBreaker = breakers.find(b => b >= lineAmp) || 63;
 
 
