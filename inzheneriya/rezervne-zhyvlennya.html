@@ -440,12 +440,13 @@
             const requiredBatteryWh = (avgHourlyWh * hoursOff) / (invEfficiency * dod);
             const requiredAh = requiredBatteryWh / sysVoltage;
 
-            const standardAh =;
+                       const standardAh =;
             const marketAh = standardAh.find(val => val >= requiredAh) || Math.ceil(requiredAh / 50) * 50;
 
             const lineAmp = recInverterWatt / 220;
             const breakers =;
             const recBreaker = breakers.find(b => b >= lineAmp) || 63;
+
 
             const batLabel = batteryType === 'lifepo4' ? 'LiFePO4' : 'AGM / GEL';
 
