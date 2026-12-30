@@ -42,6 +42,304 @@
             </nav>
         </div>
     </header>
+    <!-- ПОЧАТОК ВІДЖЕТА: З ЧОГО ПОЧАТИ -->
+<section class="start-wizard-section">
+  <div class="container">
+    <div class="start-wizard-box">
+      <div class="wizard-header">
+        <span class="wizard-badge">Помічник новачка</span>
+        <h2>З чого почати? Оберіть вашу ситуацію</h2>
+        <p>Натисніть на ваш сценарій — ми покажемо потрібні калькулятори у правильній черзі робіт</p>
+      </div>
+
+      <!-- 4 кнопки-сценарії -->
+      <div class="wizard-tabs" role="tablist">
+        <button class="wizard-tab active" data-target="novobudova" type="button">
+          <span class="tab-icon">🏗️</span>
+          <span class="tab-text">Купив квартиру в новобудові (голі стіни)</span>
+        </button>
+        <button class="wizard-tab" data-target="vanna" type="button">
+          <span class="tab-icon">🛁</span>
+          <span class="tab-text">Роблю ремонт лише у ванній / санвузлі</span>
+        </button>
+        <button class="wizard-tab" data-target="kosmetyka" type="button">
+          <span class="tab-icon">🎨</span>
+          <span class="tab-text">Хочу просто оновити кімнату (косметика)</span>
+        </button>
+        <button class="wizard-tab" data-target="svitlo" type="button">
+          <span class="tab-icon">🔋</span>
+          <span class="tab-text">Готуюсь до відключень світла</span>
+        </button>
+      </div>
+
+      <!-- Картки з покроковими калькуляторами -->
+      <div class="wizard-content">
+        
+        <!-- Сценарій 1: Новобудова -->
+        <div class="wizard-panel active" id="panel-novobudova">
+          <div class="wizard-steps">
+            <a href="pidloga/styazhka.html" class="wizard-step-card">
+              <span class="step-num">Крок 1</span>
+              <strong>Стяжка підлоги</strong>
+              <span>Розрахунок цементу, піску або готової суміші</span>
+              <span class="step-link">Розрахувати →</span>
+            </a>
+            <a href="inzheneriya/kabel.html" class="wizard-step-card">
+              <span class="step-num">Крок 2</span>
+              <strong>Електрика та кабель</strong>
+              <span>Перетин проводу, автомати та метраж на квартиру</span>
+              <span class="step-link">Розрахувати →</span>
+            </a>
+            <a href="stiny/shtukaturka.html" class="wizard-step-card">
+              <span class="step-num">Крок 3</span>
+              <strong>Штукатурка стін</strong>
+              <span>Вирівнювання по маяках (гіпсова або цементна)</span>
+              <span class="step-link">Розрахувати →</span>
+            </a>
+            <a href="stiny/shpaklivka.html" class="wizard-step-card">
+              <span class="step-num">Крок 4</span>
+              <strong>Шпаклівка стін і стелі</strong>
+              <span>Стартова та фінішна суміш під шпалери чи фарбу</span>
+              <span class="step-link">Розрахувати →</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Сценарій 2: Ванна / Санвузол -->
+        <div class="wizard-panel" id="panel-vanna">
+          <div class="wizard-steps">
+            <a href="pidloga/plytka.html" class="wizard-step-card">
+              <span class="step-num">Крок 1</span>
+              <strong>Плитка та плитковий клей</strong>
+              <span>Точна кількість штук, коробок і запас на підрізку</span>
+              <span class="step-link">Розрахувати →</span>
+            </a>
+            <a href="pidloga/tepla-pidloga.html" class="wizard-step-card">
+              <span class="step-num">Крок 2</span>
+              <strong>Тепла підлога</strong>
+              <span>Потужність нагрівального мату або кабелю у ванну</span>
+              <span class="step-link">Розрахувати →</span>
+            </a>
+            <a href="stiny/natyazhna-stelya.html" class="wizard-step-card">
+              <span class="step-num">Крок 3</span>
+              <strong>Натяжна стеля</strong>
+              <span>Орієнтовна вартість полотна, профілю та світильників</span>
+              <span class="step-link">Розрахувати →</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Сценарій 3: Косметичний ремонт -->
+        <div class="wizard-panel" id="panel-kosmetyka">
+          <div class="wizard-steps">
+            <a href="stiny/gruntovka.html" class="wizard-step-card">
+              <span class="step-num">Крок 1</span>
+              <strong>Ґрунтовка стін</strong>
+              <span>Скільки літрів і каністр купити в 1 або 2 шари</span>
+              <span class="step-link">Розрахувати →</span>
+            </a>
+            <a href="stiny/shpalery.html" class="wizard-step-card">
+              <span class="step-num">Крок 2</span>
+              <strong>Шпалери або Фарба</strong>
+              <span>Кількість рулонів з урахуванням підгону малюнка</span>
+              <span class="step-link">Розрахувати →</span>
+            </a>
+            <a href="pidloga/laminat.html" class="wizard-step-card">
+              <span class="step-num">Крок 3</span>
+              <strong>Ламінат і підкладка</strong>
+              <span>Пачки, квадратура та запас 5–10% на підрізку</span>
+              <span class="step-link">Розрахувати →</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Сценарій 4: Відключення світла -->
+        <div class="wizard-panel" id="panel-svitlo">
+          <div class="wizard-steps">
+            <a href="inzheneriya/rezervne-zhyvlennya.html" class="wizard-step-card">
+              <span class="step-num">Головний розрахунок</span>
+              <strong>Резервне живлення (інвертор + АКБ)</strong>
+              <span>Підбір ємності акумулятора та потужності під котел, холодильник і роутер</span>
+              <span class="step-link">Розрахувати →</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .start-wizard-section {
+    padding: 24px 0 12px;
+  }
+  .start-wizard-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  }
+  .wizard-header {
+    margin-bottom: 20px;
+  }
+  .wizard-badge {
+    display: inline-block;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .wizard-header h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    color: #0f172a;
+  }
+  .wizard-header p {
+    margin: 0;
+    font-size: 14px;
+    color: #475569;
+  }
+  .wizard-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .wizard-tab {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+    transition: all 0.2s ease;
+  }
+  .wizard-tab:hover {
+    border-color: #93c5fd;
+    background: #f1f5f9;
+  }
+  .wizard-tab.active {
+    background: #eff6ff;
+    border-color: #2563eb;
+    color: #1e3a8a;
+  }
+  .tab-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .wizard-panel {
+    display: none;
+    animation: fadeInWizard 0.25s ease;
+  }
+  .wizard-panel.active {
+    display: block;
+  }
+  @keyframes fadeInWizard {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .wizard-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .wizard-step-card {
+    display: flex;
+    flex-direction: column;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 16px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .wizard-step-card:hover {
+    transform: translateY(-2px);
+    border-color: #2563eb;
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.08);
+    background: #ffffff;
+  }
+  .step-num {
+    font-size: 12px;
+    font-weight: 700;
+    color: #2563eb;
+    margin-bottom: 4px;
+  }
+  .wizard-step-card strong {
+    font-size: 16px;
+    color: #0f172a;
+    margin-bottom: 6px;
+  }
+  .wizard-step-card span:not(.step-num):not(.step-link) {
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.4;
+    margin-bottom: 12px;
+    flex-grow: 1;
+  }
+  .step-link {
+    font-size: 13px;
+    font-weight: 700;
+    color: #2563eb;
+  }
+
+  /* Адаптація під смартфони */
+  @media (max-width: 900px) {
+    .wizard-tabs {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 540px) {
+    .start-wizard-box {
+      padding: 16px;
+    }
+    .wizard-header h2 {
+      font-size: 19px;
+    }
+    .wizard-tabs {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const tabs = document.querySelectorAll('.wizard-tab');
+    const panels = document.querySelectorAll('.wizard-panel');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', function () {
+        const target = this.getAttribute('data-target');
+
+        tabs.forEach(t => t.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+
+        this.classList.add('active');
+        const activePanel = document.getElementById('panel-' + target);
+        if (activePanel) {
+          activePanel.classList.add('active');
+        }
+      });
+    });
+  });
+</script>
+<!-- КІНЕЦЬ ВІДЖЕТА -->
+
 
     <!-- Головний екран (Hero) -->
     <section class="hero">
