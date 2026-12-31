@@ -576,6 +576,178 @@
                 <li><strong>Чи працюють розрахунки без інтернету після відкриття сторінки?</strong> Усі обчислення виконуються безпосередньо у вашому браузері за лічені мілісекунди, що зручно для швидкої перевірки кількості матеріалів прямо в будівельному магазині або на об'єкті.</li>
             </ul>
         </article>
+        <!-- БЛОК: ЧЕКЛІСТ-ШПАРГАЛКА НОВАЧКА (ПЕРЕД ФУТЕРОМ) -->
+<section class="budcalc-checklist-section" aria-labelledby="checklist-heading">
+  <style>
+    .budcalc-checklist-section {
+      max-width: 960px;
+      margin: 40px auto;
+      padding: 24px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1e293b;
+      box-sizing: border-box;
+    }
+    .budcalc-checklist-header {
+      margin-bottom: 20px;
+    }
+    .budcalc-checklist-header h2 {
+      margin: 0 0 8px 0;
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #0f172a;
+    }
+    .budcalc-checklist-header p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #475569;
+    }
+    .budcalc-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .budcalc-accordion-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+    .budcalc-accordion-item[open] {
+      border-color: #2563eb;
+    }
+    .budcalc-accordion-item summary {
+      padding: 14px 18px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      user-select: none;
+      color: #0f172a;
+    }
+    .budcalc-accordion-item summary::-webkit-details-marker {
+      display: none;
+    }
+    .budcalc-accordion-item summary::after {
+      content: "+";
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: #2563eb;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+    .budcalc-accordion-item[open] summary::after {
+      content: "−";
+      transform: rotate(180deg);
+    }
+    .budcalc-accordion-item summary:hover {
+      background-color: #f1f5f9;
+    }
+    .budcalc-accordion-content {
+      padding: 0 18px 16px 18px;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: #334155;
+      border-top: 1px solid #f1f5f9;
+    }
+    .budcalc-accordion-content p {
+      margin: 12px 0;
+    }
+    .budcalc-calc-link {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 7px 14px;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border-radius: 6px;
+      border: 1px solid #bfdbfe;
+      transition: background-color 0.2s ease;
+    }
+    .budcalc-calc-link:hover {
+      background-color: #dbeafe;
+    }
+    @media (max-width: 600px) {
+      .budcalc-checklist-section {
+        margin: 24px 12px;
+        padding: 16px;
+      }
+      .budcalc-checklist-header h2 {
+        font-size: 1.25rem;
+      }
+      .budcalc-accordion-item summary {
+        padding: 12px 14px;
+        font-size: 0.95rem;
+      }
+      .budcalc-accordion-content {
+        padding: 0 14px 14px 14px;
+      }
+    }
+  </style>
+
+  <div class="budcalc-checklist-header">
+    <h2 id="checklist-heading">Чекліст-шпаргалка новачка: 5 помилок, на яких втрачають гроші під час ремонту</h2>
+    <p>Перевірте розрахунки перед поїздкою в будівельний супермаркет, щоб не переплачувати за зайві мішки та доставку.</p>
+  </div>
+
+  <div class="budcalc-accordion">
+    <!-- Помилка 1 -->
+    <details class="budcalc-accordion-item" open>
+      <summary>1. Купівля плитки «стик в стик» без запасу на підрізку та бій</summary>
+      <div class="budcalc-accordion-content">
+        <p>Якщо взяти кахель точно за площею стін чи підлоги, на кутах та біля труб матеріалу не вистачить. Докупляти 2–3 плитки пізніше ризиковано: інша партія може відрізнятися за відтінком на пів тону, а платити за повторну доставку доведеться двічі. Закладайте 10% запасу для прямої укладки та 15% для діагональної.</p>
+        <a href="/pidloga/plytka.html" class="budcalc-calc-link">Розрахувати плитку з урахуванням запасу →</a>
+      </div>
+    </details>
+
+    <!-- Помилка 2 -->
+    <details class="budcalc-accordion-item">
+      <summary>2. Економія на ґрунтовці перед шпаклюванням та фарбуванням</summary>
+      <div class="budcalc-accordion-content">
+        <p>Пропуск ґрунтування збільшує витрату дорогої фінішної шпаклівки та фарби на 20–30%, оскільки суха основа миттєво витягує вологу. Крім того, без ґрунтовки шар оздоблення може відшаруватися вже за кілька місяців.</p>
+        <a href="/stiny/gruntovka.html" class="budcalc-calc-link">Калькулятор витрати ґрунтовки →</a>
+      </div>
+    </details>
+
+    <!-- Помилка 3 -->
+    <details class="budcalc-accordion-item">
+      <summary>3. Розрахунок шпаклівки «на око» без урахування кривизни стін</summary>
+      <div class="budcalc-accordion-content">
+        <p>У новобудовах перепади стін часто сягають 5–15 мм, через що витрата суміші зростає в рази порівняно з базовими цифрами на упаковці. Точний замір середньої товщини шару допоможе не замовляти зайві 10 мішків, які потім нікуди діти.</p>
+        <a href="/stiny/shpaklivka.html" class="budcalc-calc-link">Порахувати шпаклівку за товщиною шару →</a>
+      </div>
+    </details>
+
+    <!-- Помилка 4 -->
+    <details class="budcalc-accordion-item">
+      <summary>4. Ігнорування об'єму та ваги будівельного сміття при демонтажі</summary>
+      <div class="budcalc-accordion-content">
+        <p>Після зняття старої стяжки чи перегородок об'єм уламків збільшується в 1,5–2 рази через пустоти. Викидати це в побутові баки заборонено штрафами, а замовлення замалої машини змусить оплачувати два рейси вантажників замість одного.</p>
+        <a href="/zagalni/smittya.html" class="budcalc-calc-link">Оцінити вагу та об'єм будівельного сміття →</a>
+      </div>
+    </details>
+
+    <!-- Помилка 5 -->
+    <details class="budcalc-accordion-item">
+      <summary>5. Помилка з шириною рулону лінолеуму та стиками</summary>
+      <div class="budcalc-accordion-content">
+        <p>Якщо кімната має ширину 3,15 м, а ви купили рулон 3 м, доведеться робити помітний шов і докуповувати холодну зварку. Правильний підбір ширини рулону та припуску на підрізку під дверні прорізи дозволяє покласти покриття єдиним полотном без переплат.</p>
+        <a href="/pidloga/linoleum.html" class="budcalc-calc-link">Підібрати лінолеум без зайвих обрізків →</a>
+      </div>
+    </details>
+  </div>
+</section>
+
 
     </main>
 
